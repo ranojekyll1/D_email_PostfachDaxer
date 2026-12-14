@@ -1,98 +1,700 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>Kinder-Fahrzeug-Basar Günzach – Offline-Artikelliste</title>
+<title>Daxer Mail – Dein erster Tag im Postfach</title>
 <style>
-:root{--ink:#183450;--muted:#526778;--accent:#087f8c;--line:#dce5eb;--bg:#f1f5f7;--red:#a12828}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#183450;color:white;padding:22px 18px}.shell{max-width:780px;margin:auto}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;display:grid;place-items:center;background:#fff2;border:1px solid #fff4;border-radius:14px;font-size:26px;flex-shrink:0}header strong{display:block;font-size:19px}header small{color:#d8e6ef}main{padding:20px 14px 40px}h1{font-size:clamp(25px,5vw,33px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.7px}h2{font-size:19px;margin:0}p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}.eyebrow{font-size:12px;letter-spacing:1.3px;font-weight:800;color:var(--accent);text-transform:uppercase}.notice{background:#e5f2f1;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin:17px 0}.notice p:last-child{margin:0}.card{background:white;border:1px solid var(--line);border-radius:16px;margin:14px 0;box-shadow:0 2px 6px #18345008;overflow:hidden}.head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}.step{background:#e6f0f3;color:var(--ink);font-weight:800;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0}.body{padding:17px 18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.wide{grid-column:1/-1}label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}input,select,textarea,button{font:inherit}input:not([type=checkbox]),select,textarea{width:100%;border:1px solid #bfcdd7;border-radius:9px;padding:11px 12px;min-height:48px;color:var(--ink);background:white;font-size:16px}input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #82c5ca;outline-offset:2px}[aria-invalid=true]{border:2px solid var(--red)!important}.item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fbfcfd}.itemtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.itemtop strong{font-size:16px}button,.btn{min-height:48px;border:1px solid #b9c9d4;background:white;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;touch-action:manipulation}.primary{background:var(--accent);border-color:var(--accent);color:white}.navy{background:var(--ink);border-color:var(--ink);color:white}.remove{color:var(--red);background:#fff5f5;border-color:#f0d7d7;font-size:13px;min-height:44px}.full{width:100%}button:disabled{opacity:.5;cursor:default}.summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0 4px}.summary strong{font-size:22px;font-variant-numeric:tabular-nums}.check{display:flex;gap:12px;align-items:flex-start;font-weight:500;cursor:pointer;margin:10px 0 16px}.check input{width:23px;height:23px;flex-shrink:0;margin:0;accent-color:var(--accent)}.error{color:var(--red);font-weight:650;font-size:14px;margin-top:12px}.status{font-size:14px;margin-top:10px;color:var(--muted);overflow-wrap:anywhere}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.id{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere;display:block;margin:4px 0 10px}.recipient{overflow-wrap:anywhere}.privacy{font-size:13px;color:var(--muted);margin:18px 4px}.preview{min-height:220px;resize:vertical;font:14px/1.5 system-ui,sans-serif;white-space:pre-wrap}footer{text-align:center;color:var(--muted);font-size:12px;margin:20px 0}.count{font-size:13px;color:var(--muted);margin-left:auto;white-space:nowrap}noscript{display:block;padding:18px;background:#fff0f0;color:var(--red)}@media(max-width:540px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.body{padding:14px}.head{padding:14px}.item{padding:12px}.actions{grid-template-columns:1fr}.brand strong{font-size:16px}}
+:root{
+  --petrol:#0f3d4c; --petrol-2:#15576b; --petrol-soft:#e6f0f2;
+  --orange:#e8891a; --orange-soft:#fdf1e2;
+  --ink:#1d2730; --ink-2:#4a5866; --ink-3:#7b8894;
+  --line:#dde3e8; --bg:#f4f6f8; --white:#fff;
+  --ok:#1f8a4c; --ok-soft:#e3f4ea; --bad:#c23b32; --bad-soft:#fbe6e4; --miss:#d98a00; --miss-soft:#fff3d6;
+  --mark:#ffe680;
+  --radius:10px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-size:15px}
+button{font:inherit;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:52px 1fr;height:100vh}
+/* Top bar */
+.top{background:var(--petrol);color:#fff;display:flex;align-items:center;gap:14px;padding:0 16px}
+.logo{font-weight:800;letter-spacing:.12em;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:22px;height:22px;border-radius:5px;background:var(--orange);display:inline-grid;place-items:center;color:var(--petrol);font-size:13px}
+.top .app-name{opacity:.8;font-weight:400;letter-spacing:0;font-size:15px}
+.top .spacer{flex:1}
+.top .me{font-size:13px;opacity:.9;text-align:right;line-height:1.2}
+.top .me small{opacity:.7}
+.top button.icon{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:7px;padding:5px 10px;font-size:13px}
+.top button.icon:hover{background:rgba(255,255,255,.12)}
+/* Layout */
+.main{display:grid;grid-template-columns:230px 340px 1fr;min-height:0}
+.side{background:#fff;border-right:1px solid var(--line);overflow:auto;padding:12px 10px;display:flex;flex-direction:column;gap:14px}
+.folders button{display:flex;width:100%;align-items:center;gap:8px;border:0;background:transparent;padding:8px 10px;border-radius:7px;color:var(--ink);text-align:left}
+.folders button:hover{background:var(--bg)}
+.folders button.active{background:var(--petrol-soft);color:var(--petrol);font-weight:600}
+.folders .count{margin-left:auto;font-size:12px;background:var(--petrol);color:#fff;border-radius:10px;padding:1px 7px}
+.folders .count.zero{display:none}
+.tasks{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;font-size:13px;background:#fbfcfd}
+.tasks h3{margin:2px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.tasks h4{margin:10px 0 4px;font-size:13px;color:var(--petrol)}
+.tasks ul{list-style:none;margin:0;padding:0}
+.tasks li{display:flex;gap:7px;align-items:flex-start;padding:3px 0;color:var(--ink-2)}
+.tasks li .chk{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--ink-3);flex:none;margin-top:1px;display:grid;place-items:center;font-size:11px;color:#fff}
+.tasks li.done{color:var(--ink)}
+.tasks li.done .chk{background:var(--ok);border-color:var(--ok)}
+.hint-box{font-size:12px;color:var(--ink-3);line-height:1.4}
+/* List */
+.list{background:#fff;border-right:1px solid var(--line);overflow:auto}
+.list h2{font-size:15px;margin:0;padding:14px 16px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fff;padding:11px 16px 11px 13px;border-left:3px solid transparent}
+.item:hover{background:#f8fafb}
+.item.active{background:var(--petrol-soft);border-left-color:var(--petrol)}
+.item.unread .who,.item.unread .subj{font-weight:700}
+.item .row{display:flex;gap:8px;align-items:baseline}
+.item .who{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .time{font-size:12px;color:var(--ink-3)}
+.item .subj{font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .prev{font-size:12.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:9px;margin-top:6px;margin-right:4px}
+.tag.analyse{background:#e9e4f8;color:#5b3fb0}
+.tag.reply{background:var(--orange-soft);color:#9a5300}
+.tag.bonus{background:#fff6c7;color:#7a6200}
+.tag.done{background:var(--ok-soft);color:var(--ok)}
+.tag.flag{background:#fde8e8;color:var(--bad)}
+.tag.num{background:var(--bg);color:var(--ink-2)}
+.empty{padding:30px 16px;color:var(--ink-3);font-size:14px;text-align:center}
+/* Reader */
+.reader{overflow:auto;min-width:0}
+.reader-inner{max-width:900px;margin:0 auto;padding:18px 26px 60px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:13.5px;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.btn.primary:hover{background:var(--petrol-2)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn.danger{color:var(--bad)}
+.btn.on{background:var(--petrol-soft);border-color:var(--petrol);color:var(--petrol)}
+.btn:disabled{opacity:.5;cursor:default}
+.mail-head{background:#fff;border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;padding:16px 18px;border-bottom:0}
+.mail-head h1{font-size:20px;margin:0 0 12px;font-weight:600;line-height:1.3}
+.hdr{display:grid;grid-template-columns:60px 1fr;gap:4px 10px;font-size:13.5px}
+.hdr .k{color:var(--ink-3)}
+.mail-body{background:#fff;border:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);padding:18px;line-height:1.6;white-space:pre-wrap;font-size:15px}
+.attach{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink-3)}
+.quoted{color:var(--ink-2);border-left:3px solid var(--line);padding-left:12px;margin-top:10px;display:block}
+.seg{border-radius:3px;cursor:pointer;transition:background .1s}
+.analysing .seg:hover{background:#fff7c2;outline:1px dashed #d1b300}
+.seg.marked{background:var(--mark)}
+.seg.r-hit{background:var(--ok-soft);outline:2px solid var(--ok)}
+.seg.r-false{background:var(--bad-soft);outline:2px solid var(--bad);text-decoration:line-through;text-decoration-color:rgba(194,59,50,.5)}
+.seg.r-miss{background:var(--miss-soft);outline:2px dashed var(--miss)}
+.seg sup.n{font-size:10px;font-weight:700;color:#fff;background:var(--ink-2);border-radius:8px;padding:0 5px;margin-left:2px;vertical-align:super}
+.seg.r-hit sup.n{background:var(--ok)} .seg.r-miss sup.n{background:var(--miss)}
+.panel{border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.5}
+.panel.analyse{background:#f3f0fc;border:1px solid #d8cff3}
+.panel.card{background:var(--orange-soft);border:1px solid #f3cf9f}
+.panel.result{background:#fff;border:1px solid var(--line)}
+.panel h3{margin:0 0 6px;font-size:14.5px}
+.panel ol,.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin:3px 0}
+.res-hit{color:var(--ok);font-weight:600}.res-miss{color:var(--miss);font-weight:600}.res-false{color:var(--bad);font-weight:600}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin:6px 0 2px;color:var(--ink-2)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.legend .l1::before{background:var(--ok-soft);outline:2px solid var(--ok)}
+.legend .l2::before{background:var(--miss-soft);outline:2px dashed var(--miss)}
+.legend .l3::before{background:var(--bad-soft);outline:2px solid var(--bad)}
+.cta{display:inline-block;background:#1a73c9;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600;margin:6px 0;white-space:normal}
+.statusbar{position:fixed;left:0;bottom:0;background:#f0f0f0;border:1px solid #ccc;border-left:0;border-bottom:0;font-size:12px;padding:3px 10px;color:#333;display:none;z-index:50;font-family:Consolas,monospace}
+/* Compose */
+.compose{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.compose .f{display:grid;grid-template-columns:70px 1fr;align-items:center;border-bottom:1px solid var(--line)}
+.compose .f label{padding:9px 12px;color:var(--ink-3);font-size:13.5px}
+.compose .f input{border:0;padding:9px 12px 9px 0;outline:none;font-size:14.5px;background:transparent}
+.compose .f .ro{padding:9px 0;font-size:14px}
+.compose textarea{width:100%;border:0;min-height:330px;padding:14px;outline:none;resize:vertical;line-height:1.55;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start}
+.checklist{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;font-size:13.5px}
+.checklist h3{margin:0 0 8px;font-size:14px}
+.checklist label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;line-height:1.35}
+.checklist input{margin-top:2px;accent-color:var(--petrol)}
+.assist{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.assist h4{margin:0 0 6px;font-size:13px;color:var(--petrol)}
+.assist ul{margin:0;padding-left:18px;color:var(--ink-2)}
+.assist li{margin:3px 0}
+.assist .ok{color:var(--ok)}
+.assist small{display:block;color:var(--ink-3);margin-top:6px;font-size:11.5px}
+/* Feedback */
+.fb-table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.fb-table td{padding:7px 10px;border-bottom:1px solid var(--line)}
+.fb-table td.opts{white-space:nowrap;text-align:right}
+.fb-opt{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;margin-left:3px;font-size:12.5px}
+.fb-opt.sel.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.fb-opt.sel.p{background:var(--miss);border-color:var(--miss);color:#fff}
+.fb-opt.sel.n{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb-text{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:64px;margin-top:4px;resize:vertical}
+.fb-label{font-size:13px;font-weight:600;margin-top:12px;display:block}
+.fb-show{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;font-size:13.5px;margin-top:14px}
+.fb-show h3{margin:0 0 6px;font-size:14px}
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(15,30,40,.55);display:grid;place-items:center;z-index:100;padding:20px}
+.modal{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:24px 26px;box-shadow:0 20px 50px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.modal h2{margin:0 0 10px;font-size:20px}
+.modal p{line-height:1.5;margin:8px 0}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.modal input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;margin-top:4px}
+.modal .big{font-size:44px;line-height:1;margin-bottom:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:9px;font-size:14px;z-index:200;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.welcome-steps{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
+.welcome-steps ol{margin:4px 0;padding-left:20px}
+@media (max-width:1100px){.main{grid-template-columns:200px 290px 1fr}.two{grid-template-columns:1fr}}
+@media (max-width:820px){.main{grid-template-columns:1fr}.side{display:none}.list{max-height:40vh}}
 </style>
 </head>
 <body>
-<header><div class="shell brand"><div class="logo" aria-hidden="true">🚲</div><div><strong>Kinder-Fahrzeug-Basar Günzach</strong><small>Samstag, 13. März 2027 · Elternbeirat Kindergarten Fußstapfen</small></div></div></header>
-<main class="shell">
-<div class="eyebrow">Offline-Artikelliste · Version 2.7</div>
-<h1>Fahrzeuge anmelden</h1>
-<p class="muted">Bis zu 40 Fahrzeuge in einer Anmeldung. Keine App-Installation und kein PDF erforderlich.</p>
-<div class="notice"><strong>So funktioniert’s</strong><p>Kontaktdaten und Fahrzeuge eintragen, Angaben prüfen und die fertige Anmeldung per E-Mail an den Elternbeirat senden. Du erhältst anschließend vom Basar-Team deine Verkäufernummer und die Etiketten.</p><p class="muted">Mit * gekennzeichnete Felder sind Pflichtfelder.</p></div>
-<div id="startupWarning" role="alert" style="background:#fff1ed;border:1px solid #dca69b;border-radius:12px;padding:16px;margin:16px 0;color:#8c2921"><strong>Das Formular ist noch nicht einsatzbereit.</strong><p style="margin:8px 0 0">Wenn dieser Hinweis stehen bleibt, werden die benötigten Skripte nicht ausgeführt. Bitte öffne den Weblink der Artikelliste direkt in Safari oder Chrome (nicht in WhatsApp, Owlfiles oder einer Dateivorschau). Falls du schon im Browser bist, lade die Seite neu und prüfe, ob JavaScript aktiviert ist.</p></div>
-<form id="form" novalidate hidden>
-<section class="card"><div class="head"><span class="step">1</span><h2>Verkäuferangaben</h2></div><div class="body grid">
-<div><label for="name">Vor- und Nachname *</label><input id="name" autocomplete="name" maxlength="120" required placeholder="Vor- und Nachname"></div>
-<div><label for="code">Verkäufernummer</label><input id="code" maxlength="40" placeholder="Wird vom Basar-Team vergeben"></div>
-<div class="wide"><label for="street">Straße und Hausnummer *</label><input id="street" autocomplete="street-address" maxlength="150" required placeholder="Hauptstraße 12"></div>
-<div><label for="zipCity">Ort *</label><input id="zipCity" autocomplete="address-level2" maxlength="120" required placeholder="z. B. Obergünzburg"></div>
-<div><label for="phone">Handynummer (freiwillig)</label><input id="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="0170 …"></div>
-<div class="wide"><label for="email">E-Mail-Adresse *</label><input id="email" type="email" autocomplete="email" maxlength="200" required placeholder="name@beispiel.de"></div>
-</div></section>
-<section class="card"><div class="head"><span class="step">2</span><h2>Artikelliste</h2><span class="count" id="count">1 / 40</span></div><div class="body"><p class="muted">Bitte jedes Fahrzeug einzeln erfassen. Die Fahrzeugart kannst du frei eintippen. Marke angeben, soweit bekannt.</p><div id="items"></div><button id="add" class="full" type="button">＋ Weiteres Fahrzeug hinzufügen</button><div class="summary"><span>Gesamter Verkaufspreis<br><small class="muted" id="amount">1 Fahrzeug</small></span><strong id="total">0,00 €</strong></div></div></section>
-<section class="card"><div class="head"><span class="step">3</span><h2>Angaben bestätigen</h2></div><div class="body"><label class="check"><input type="checkbox" id="agree" required><span>Hiermit bestätige ich, dass meine Angaben richtig sind. Mit dem Absenden der Artikelliste stimme ich den Teilnahmebedingungen zu. *</span></label><button class="primary full" type="submit">Angaben prüfen &amp; Anmeldung vorbereiten</button><div id="error" class="error" role="alert" hidden></div></div></section>
-</form>
-<section id="output" class="card" hidden><div class="head"><span class="step">4</span><h2>Anmeldung versenden</h2></div><div class="body">
-<p><strong>Deine Anmeldung ist vorbereitet – noch nicht versendet.</strong></p><span id="id" hidden></span><p class="muted" id="overview"></p>
-<p>Empfänger: <strong class="recipient">elternbeirat-kiga-guenzach@web.de</strong></p>
-<a id="mail" class="btn primary full" href="mailto:elternbeirat-kiga-guenzach@web.de">E-Mail mit Artikelliste öffnen</a><p class="muted" id="mailHint" style="margin-top:8px"></p>
-<button class="full navy" id="copy" type="button">Vollständigen Anmeldetext kopieren</button>
-<p class="muted" style="margin-top:15px">Alternativ eine Anmeldedatei speichern und an die E-Mail anhängen. Das Basar-Team kann alle drei Dateiformate und den vollständigen E-Mail-Text einlesen. Eine einzige Variante genügt.</p>
-<div class="actions"><button type="button" data-format="json">Anmeldedatei speichern (JSON)</button><button type="button" data-format="csv">Anmeldedatei speichern (CSV / Excel)</button><button type="button" data-format="txt">Anmeldedatei speichern (TXT / Text)</button><button type="button" id="copyAddress">E-Mail-Adresse kopieren</button></div>
-<div id="status" class="status" role="status" aria-live="polite"></div>
-<label for="preview" style="margin-top:16px">Vollständiger Nachrichtentext</label><textarea class="preview" id="preview" readonly></textarea><p class="muted">Falls Kopieren nicht funktioniert: Text im Feld länger antippen, alles auswählen und manuell kopieren. Danach in deiner E-Mail-App einfügen.</p>
-</div></section>
-<div class="privacy"><strong>Hinweise zum Datenschutz</strong><p>Aufgrund der DSGVO behalten wir uns vor, Ihre personenbezogenen Daten im Rahmen unserer Veranstaltungsmodalitäten zu nutzen. Verkäuferdaten werden den jeweiligen Mitarbeitern im Basar insofern zugänglich gestellt, als dies für die Abrechnung und Abwicklung erforderlich ist. Wir versichern, diese nicht an Dritte weiterzugeben.</p><p>Veranstalter: Elternbeirat Kindergarten Fußstapfen Günzach. Dieses Formular überträgt keine Daten automatisch und speichert keine Eingaben dauerhaft. Bitte nicht schließen, bevor du deine Anmeldung kopiert oder gespeichert hast. Für den E-Mail-Versand ist eine E-Mail-App bzw. ein Webmail-Zugang erforderlich.</p></div>
-<footer>Kinder-Fahrzeug-Basar Günzach · Offline-Artikelliste 2.7</footer>
-</main>
-<template id="itemTemplate"><div class="item"><div class="itemtop"><strong class="item-title"></strong><button type="button" class="remove">Entfernen</button></div><div class="grid">
-<div><label data-label="category">Fahrzeugart *</label><input type="text" data-k="category" maxlength="120" required placeholder="z. B. Fahrrad, Bobbycar, Roller" autocapitalize="sentences"></div>
-<div><label data-label="brand">Marke / Modell</label><input data-k="brand" maxlength="120" placeholder="z. B. Puky, Woom"></div>
-<div class="wide"><label data-label="description">Beschreibung (Farbe, Größe, Besonderheiten) *</label><input data-k="description" maxlength="400" required placeholder="z. B. blau, 12 Zoll, mit Stützrädern"></div>
-<div><label data-label="price">Preis in Euro (€) *</label><input data-k="price" inputmode="decimal" maxlength="16" required placeholder="z. B. 35,00"></div>
-</div></div></template>
+<div class="app">
+  <header class="top">
+    <div class="logo"><span class="dot">D</span>DAXER <span class="app-name">Mail</span></div>
+    <div class="spacer"></div>
+    <div class="me" id="me"></div>
+    <button class="icon" id="btn-reset" title="Alles löschen und neu beginnen">Neu beginnen</button>
+  </header>
+  <div class="main">
+    <aside class="side">
+      <nav class="folders" id="folders"></nav>
+      <section class="tasks" id="tasks"></section>
+      <p class="hint-box">Diese Seite schickt nichts ins Internet. Deine Texte bleiben nur in diesem Browser gespeichert.</p>
+    </aside>
+    <section class="list" id="list"></section>
+    <section class="reader" id="reader"></section>
+  </div>
+</div>
+<div class="statusbar" id="statusbar"></div>
+
 <script>
-'use strict';
-const $=s=>document.querySelector(s), items=$('#items'), form=$('#form'), MAX=40, EMAIL='elternbeirat-kiga-guenzach@web.de', EVENT='Kinder-Fahrzeug-Basar Günzach (13.03.2027)';
-const currency=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
-let rowId=0, prepared=null;
-function makeId(){try{if(crypto.randomUUID)return crypto.randomUUID();const a=crypto.getRandomValues(new Uint8Array(16));return 'basar-'+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'basar-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)}}
-const registrationId=makeId();
-function priceCents(value){let s=String(value).trim();if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'');if(!/^\d+([,.]\d{1,2})?$/.test(s))return null;const p=s.replace(',','.').split('.');const cents=Number(p[0])*100+Number((p[1]||'').padEnd(2,'0'));return Number.isSafeInteger(cents)&&cents>0?cents:null}
-function rows(){return Array.from(items.children)}
-function invalidate(){prepared=null;$('#output').hidden=true;$('#error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'))}
-function refresh(){const r=rows();r.forEach((el,i)=>{el.querySelector('.item-title').textContent='Fahrzeug '+(i+1);el.querySelector('.remove').disabled=r.length===1;el.querySelector('.remove').setAttribute('aria-label','Fahrzeug '+(i+1)+' entfernen')});$('#count').textContent=r.length+' / '+MAX;$('#amount').textContent=r.length+(r.length===1?' Fahrzeug':' Fahrzeuge');$('#add').disabled=r.length>=MAX;$('#add').textContent=r.length>=MAX?'Maximum von 40 Fahrzeugen erreicht':'＋ Weiteres Fahrzeug hinzufügen';$('#total').textContent=currency(r.reduce((a,x)=>a+(priceCents(x.querySelector('[data-k=price]').value)||0),0)/100)}
-function add(focus=false){if(rows().length>=MAX)return;const el=$('#itemTemplate').content.firstElementChild.cloneNode(true), n=++rowId;el.querySelectorAll('[data-k]').forEach(f=>{f.id='vehicle-'+n+'-'+f.dataset.k;el.querySelector('[data-label='+f.dataset.k+']').htmlFor=f.id});const cat=el.querySelector('[data-k=category]');el.querySelector('.remove').addEventListener('click',()=>{if(rows().length<=1)return;el.remove();invalidate();refresh()});items.append(el);invalidate();refresh();if(focus)cat.focus()}
-$('#add').addEventListener('click',()=>add(true));form.addEventListener('input',()=>{invalidate();refresh()});form.addEventListener('change',()=>{invalidate();refresh()});
-function fail(field,message){$('#error').textContent=message;$('#error').hidden=false;field.setAttribute('aria-invalid','true');field.focus();return null}
-function collect(){const get=id=>$('#'+id).value.trim();for(const [id,label] of [['name','deinen Vor- und Nachnamen'],['street','Straße und Hausnummer'],['zipCity','deinen Wohnort'],['email','deine E-Mail-Adresse']]){if(!get(id))return fail($('#'+id),'Bitte gib '+label+' an.')}
-if(!/\p{L}/u.test(get('zipCity')))return fail($('#zipCity'),'Bitte gib deinen Wohnort an, z. B. Obergünzburg. Eine PLZ ist nicht erforderlich.');
-if(get('phone')&&(!/^\+?[\d\s()/.-]+$/.test(get('phone'))||get('phone').replace(/\D/g,'').length<6||get('phone').replace(/\D/g,'').length>20))return fail($('#phone'),'Bitte überprüfe deine Handynummer.');
-if(!$('#email').validity.valid||!/^\S+@\S+\.\S+$/.test(get('email')))return fail($('#email'),'Bitte überprüfe deine E-Mail-Adresse.');
-const entries=[];for(const [i,el] of rows().entries()){const f=k=>el.querySelector('[data-k='+k+']'),v=k=>f(k).value.trim(), prefix='Fahrzeug '+(i+1)+': ';if(!v('category'))return fail(f('category'),prefix+'Bitte gib eine Fahrzeugart ein.');if(!v('description'))return fail(f('description'),prefix+'Bitte ergänze die Beschreibung.');const cents=priceCents(v('price'));if(cents===null)return fail(f('price'),prefix+'Bitte gib einen positiven Eurobetrag ein, z. B. 35,50 oder 1542.');entries.push({category:v('category'),categoryDetail:'',brand:v('brand'),description:v('description'),price:cents/100})}
-if(!$('#agree').checked)return fail($('#agree'),'Bitte bestätige die Richtigkeit deiner Angaben und die Teilnahmebedingungen.');return {schema:'basar-anmeldung/v1',event:EVENT,submissionId:registrationId,submittedAt:new Date().toISOString(),termsAccepted:true,termsAcceptedAt:new Date().toISOString(),seller:{id:get('code'),name:get('name'),street:get('street'),zipCity:get('zipCity'),email:get('email'),phone:get('phone')},items:entries}}
-function total(d){return d.items.reduce((a,x)=>a+Math.round(x.price*100),0)/100}
-function message(d){const s=d.seller;return ['Hallo Basar-Team,','','hiermit melde ich folgende Fahrzeuge zum Kinder-Fahrzeug-Basar Günzach am 13.03.2027 an.','','Anmelde-ID: '+d.submissionId,'Verkäufernummer: '+(s.id||'noch nicht vergeben'),'Name: '+s.name,'Straße: '+s.street,'Ort: '+s.zipCity,...(s.phone?['Telefon: '+s.phone]:[]),'E-Mail: '+s.email,'','ARTIKELLISTE',...d.items.flatMap((x,i)=>['',`${i+1}. ${x.category}${x.categoryDetail?' – '+x.categoryDetail:''}`,'Marke / Modell: '+(x.brand||'nicht angegeben'),'Beschreibung: '+x.description,'Preis: '+currency(x.price)]),'','Anzahl Fahrzeuge: '+d.items.length,'Gesamtpreis: '+currency(total(d)),'','Ich bestätige die Richtigkeit meiner Angaben und stimme den Teilnahmebedingungen zu.','','Viele Grüße',s.name].join('\n')}
-// Some Android file viewers/mail handoffs corrupt percent-encoded UTF-8.
-// Direct email therefore uses an ASCII-only representation. The original remains in the preview and exports.
-function mailSafe(text){const replacements={'ä':'ae','ö':'oe','ü':'ue','Ä':'Ae','Ö':'Oe','Ü':'Ue','ß':'ss','ẞ':'SS','€':' EUR','–':'-','—':'-','−':'-','‘':"'",'’':"'",'„':'"','“':'"','”':'"','…':'...','ø':'o','Ø':'O','ł':'l','Ł':'L','æ':'ae','Æ':'AE','œ':'oe','Œ':'OE','đ':'d','Đ':'D'};return String(text).replace(/[äöüÄÖÜßẞ€–—−‘’„“”…øØłŁæÆœŒđĐ]/g,c=>replacements[c]).replace(/[\u00a0\u202f]/g,' ').normalize('NFD').replace(/\p{M}/gu,'').replace(/ {2,}EUR/g,' EUR')}
-function mailto(subject,body){return 'mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}
-form.addEventListener('submit',e=>{
- e.preventDefault();invalidate();const d=collect();if(!d)return;prepared=d;
- const msg=message(d), subject='Artikelliste Fahrzeugbasar Günzach – '+d.seller.name;
- $('#id').textContent=d.submissionId;$('#overview').textContent=d.items.length+' Fahrzeug(e) · Gesamtpreis '+currency(total(d));$('#preview').value=msg;
- const safeSubject=mailSafe(subject), safeBody=mailSafe(msg), ascii=/^[\x00-\x7F]*$/;
- const unsupported=!ascii.test(safeSubject)||!ascii.test(safeBody);
- let uri=unsupported?'':mailto(safeSubject,safeBody);const short=unsupported||uri.length>1800;
- if(short){uri=mailto('Artikelliste Fahrzeugbasar Guenzach','');}
- $('#mail').href=uri;$('#mail').textContent=short?'E-Mail öffnen (Liste noch einfügen)':'E-Mail mit Artikelliste öffnen';
- $('#mailHint').textContent=short?'Die Liste ist zu lang oder enthält Zeichen, die nicht sicher per E-Mail-Link übertragen werden können. Bitte zuerst den vollständigen Text kopieren oder eine Datei speichern, dann in der E-Mail einfügen bzw. anhängen.':'Die Artikelliste wird als E-Mail-Text übertragen. Bitte vor dem Senden prüfen. Für Original-Umlaute kannst du den vollständigen Text kopieren und einfügen.';
- $('#status').textContent='';$('#output').hidden=false;$('#output').scrollIntoView({block:'start',behavior:'smooth'});
-});
-function csvCell(value){let s=String(value??'');if(/^'/.test(s)||/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-function csv(d){const s=d.seller;const header=['Anmelde-ID','Verkäufernummer','Name','Straße','Ort','E-Mail','Telefon','Position','Fahrzeugart','Sonstiges','Marke / Modell','Beschreibung','Preis EUR','Teilnahmebedingungen bestätigt','Anzahl Fahrzeuge','Gesamtpreis EUR'];return '\ufeff'+[header,...d.items.map((x,i)=>[d.submissionId,s.id,s.name,s.street,s.zipCity,s.email,s.phone,i+1,x.category,x.categoryDetail,x.brand,x.description,x.price.toFixed(2).replace('.',','),'Ja',d.items.length,total(d).toFixed(2).replace('.',',')])].map(r=>r.map(csvCell).join(';')).join('\r\n')+'\r\n'}
-function download(format){if(!prepared)return;const d=prepared;const safe=d.seller.name.replace(/[^\p{L}\p{N}-]+/gu,'_').slice(0,70)||'Anmeldung';const filename='Basar_Artikelliste_'+safe+'_'+d.submissionId.slice(-12)+'.'+format;const data=format==='json'?JSON.stringify(d,null,2):format==='csv'?csv(d):message(d).replace(/\n/g,'\r\n');const type={json:'application/json',csv:'text/csv',txt:'text/plain'}[format];const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);$('#status').textContent='Speichern angefordert: '+filename+'. Bitte prüfe die Downloads bzw. die Dateien-App und hänge die Datei bei Bedarf an deine E-Mail an.'}
-document.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>download(b.dataset.format)));
-async function copyText(value,isAddress=false){if(!prepared)return;try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);$('#status').textContent=isAddress?'E-Mail-Adresse kopiert.':'Vollständiger Anmeldetext kopiert. Bitte in die E-Mail einfügen.';return}}catch(e){}const t=isAddress?document.createElement('textarea'):$('#preview');if(isAddress){t.value=value;t.style.cssText='position:fixed;left:8px;top:8px;opacity:.01;width:1px;height:1px';document.body.appendChild(t)}let ok=false;try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(e){}if(isAddress)t.remove();$('#status').textContent=ok?(isAddress?'E-Mail-Adresse kopiert.':'Anmeldetext kopiert.'):(isAddress?'Bitte die E-Mail-Adresse oben manuell kopieren.':'Automatisches Kopieren nicht möglich. Der Text steht unten zum manuellen Auswählen und Kopieren bereit.')}
-$('#copy').addEventListener('click',()=>{if(prepared)copyText(message(prepared))});$('#copyAddress').addEventListener('click',()=>copyText(EMAIL,true));add();
-if(rows().length===1){form.hidden=false;$('#startupWarning').hidden=true;}
+"use strict";
+/* =========================================================
+   Daten: Postfach der Daxer Logistik GmbH (fiktiv)
+   Segmente: [Text, Erklärung oder null]. Erklärung = Fehlerstelle.
+   ========================================================= */
+const DOMAIN = "daxer-logistik.de";
+
+const MAILS = [
+{
+  id:1, kind:"analyse", time:"07:42",
+  from:{name:"Jonas Bauer", addr:"jonas.bauer@"+DOMAIN},
+  to:[["IT-Abteilung – alle (34 Personen) <it-alle@"+DOMAIN+">","Eine private Frage geht nicht an die ganze Abteilung. 34 Leute lesen jetzt eine Mail, die nur einen betrifft. Besser: persönlich fragen oder nur die richtige Person anschreiben."]],
+  subject:[["(kein Betreff)","Ohne Betreff weiß niemand, worum es geht – die Mail geht im Postfach unter und ist später nicht auffindbar."]],
+  preview:"hey leute!!! wer hat mein ladekabel …",
+  body:[
+    ["hey leute!!! 😂😂","Keine richtige Anrede, dafür Emojis und drei Ausrufezeichen. Dienstlich passt z. B. „Hallo zusammen,“ – ohne Emojis."],
+    ["\n\n",null],
+    ["wer hat mein ladekabel geklaut??","Unterstellung („geklaut“) und alles kleingeschrieben. Sachlich wäre: „Hat jemand mein Ladekabel gesehen?“"],
+    [" ",null],["Es ist ein weißes USB-C-Kabel mit grünem Klebeband.",null],
+    [" ",null],["lag gestern noch auf platz 4.",null],
+    [" ",null],["bitte zurück sonst gibts ärger 😤","Eine Drohung – auch als Spaß gemeint ist das im Job ein No-Go."],
+    ["\n\n",null],["Ich sitze heute bis 16 Uhr an Platz 4.",null],
+    ["\n\n",null],["lg jo","„lg jo“ ist weder Grußformel noch Signatur. Wer ist „jo“? Es fehlen ganzer Name, Abteilung und Kontakt."]
+  ]
+},
+{
+  id:2, kind:"analyse", time:"08:05",
+  from:{name:"Sabine Kraus", addr:"sabine.kraus@"+DOMAIN},
+  to:[["it-service@"+DOMAIN,null]],
+  subject:[["Frage","„Frage“ sagt nichts. Ein guter Betreff nennt das Anliegen, z. B. „Bestellung: 3 Laptops für neue Mitarbeiterinnen bis 15.01.“"]],
+  preview:"Hallo liebes IT-Team, ich hoffe, ihr hattet ein schönes …",
+  body:[
+    ["Hallo liebes IT-Team,",null],["\n",null],
+    ["ich hoffe, ihr hattet ein schönes Wochenende, bei uns im Vertrieb ist gerade die Hölle los, weil die Weihnachtstouren geplant werden müssen und dann ist auch noch die Kaffeemaschine kaputt, aber das ist ja nicht euer Problem, haha.","Lange Vorgeschichte, die mit dem Anliegen nichts zu tun hat. Das Wichtigste gehört an den Anfang."],
+    [" ",null],
+    ["Jedenfalls fangen bei uns am 15. Januar drei neue Kolleginnen an und die bräuchten dann halt Laptops, also wenn das ginge, wäre super, die sollten dann auch das Vertriebsprogramm drauf haben.","Das eigentliche Anliegen ist mitten im Text versteckt: 3 Laptops mit Vertriebsprogramm bis 15.01. Das gehört in den Betreff und in den ersten Satz – als klare Bitte."],
+    [" ",null],
+    ["Ach ja und der Drucker im 2. Stock macht seit Freitag wieder Streifen.","Ein zweites, ganz anderes Thema in derselben Mail. Besser: eine Mail (oder ein Ticket) pro Anliegen."],
+    [" ",null],["Meldet euch einfach!",null],
+    ["\n\n",null],["LG Sabine","Abgekürzter Gruß und keine Signatur: Nachname, Abteilung und Durchwahl fehlen."]
+  ],
+  note:"Fällt dir auch auf, dass die ganze Mail ein einziger Textblock ohne Absätze ist? Das zählt mit zur Auswertung in der Lektion."
+},
+{
+  id:3, kind:"analyse", time:"08:31",
+  from:{name:"Martin Schmid – TechParts GmbH", addr:"m.schmid@techparts-gmbh.de"},
+  to:[["it-service@"+DOMAIN,"Falscher Empfänger: Rechnungen gehören an die Buchhaltung, nicht an den IT-Service. Die Mail landet beim Falschen und bleibt liegen."]],
+  subject:[["DRINGEND!!!!! RECHNUNG NICHT BEZAHLT","Alles in Großbuchstaben wirkt wie Schreien, dazu fünf Ausrufezeichen. Sachlich: „Zahlungserinnerung: Rechnung Nr. 4471 vom 14.10.“"]],
+  preview:"Hallo, UNSERE RECHNUNG NR. 4471 IST SEIT 3 WOCHEN …",
+  body:[
+    ["Hallo,",null],["\n\n",null],
+    ["UNSERE RECHNUNG NR. 4471 IST SEIT 3 WOCHEN ÜBERFÄLLIG!!!","Wieder Großbuchstaben und Ausrufezeichen – das wirkt aggressiv, nicht dringend."],
+    [" ",null],["Es geht um die 12 Monitore, die wir im Oktober geliefert haben.",null],
+    [" ",null],["Wenn bis morgen kein Geld da ist, schalten wir unseren Anwalt ein.","Drohung ohne vorherige Erinnerung und ohne vernünftige Frist. Üblich ist eine freundliche Zahlungserinnerung mit konkretem Datum."],
+    ["\n\n",null],["Die Rechnung finden Sie im Anhang.","Es gibt gar keinen Anhang! Vor dem Senden immer prüfen, ob die angekündigte Datei wirklich angehängt ist."],
+    ["\n\n",null],["MfG","„MfG“ wirkt lieblos. Außerdem fehlt die Signatur: Name, Firma, Telefonnummer – bei Rechnungen auch die Kundennummer."]
+  ],
+  attachments:"Keine Anhänge"
+},
+{
+  id:4, kind:"analyse", time:"09:12",
+  from:{name:"Markus Lang", addr:"markus.lang@"+DOMAIN},
+  to:[["it-service@"+DOMAIN,null]],
+  subject:[["WG: AW: AW: AW: Termin Weihnachtsfeier","Der Betreff passt nicht mehr zum Inhalt – es geht gar nicht um die Weihnachtsfeier, sondern um einen defekten Scanner."]],
+  preview:"Kannst du das mal machen? Danke …",
+  body:[
+    ["Kannst du das mal machen?","Keine Anrede und keine Erklärung, WAS zu tun ist. Der Empfänger muss sich den Auftrag selbst zusammensuchen."],
+    [" ",null],["Danke",null],["\n\n",null],
+    ["-- Markus","Nur der Vorname. Bei 1.200 Mitarbeitenden weiß niemand, welcher Markus. Signatur mit Abteilung und Durchwahl fehlt."],
+    ["\n\n",null],
+    ["QUOTE_START",null],
+    ["----- Weitergeleitete Nachricht -----\nVon: Petra Ott\nAn: Markus Lang\nBetreff: AW: AW: AW: Termin Weihnachtsfeier\n\n",null],
+    ["Hi Markus,",null],["\n",null],["die Feier ist am 19.12. ab 18 Uhr im Pfarrsaal.",null],[" ",null],["Ich bringe Kartoffelsalat mit.",null],
+    ["\n\n",null],["PS: Der Scanner an Tor 7 piepst nur noch und zeigt Fehler E-42. Kann das die IT anschauen?","Hier steckt der eigentliche Auftrag – ganz unten in einer weitergeleiteten Mail. Markus hätte ihn in zwei eigenen Sätzen formulieren müssen: Was ist kaputt, wo, seit wann, bis wann?"],
+    ["\n\nPetra",null],
+    ["QUOTE_END",null]
+  ]
+},
+{
+  id:5, kind:"analyse", phishing:true, time:"09:47",
+  from:{name:"Daxer IT-Service", addr:"it-service@daxer-logistlk.com", seg:"Schau genau hin: daxer-logist<b>l</b>k.<b>com</b> statt daxer-logistik.de. Ein Buchstabe ist vertauscht und die Endung ist falsch – typisch für Phishing."},
+  to:[["Sie <"+"vorname.nachname@"+DOMAIN+">",null]],
+  subject:[["Ihr Passwort läuft heute ab – sofort handeln","Zeitdruck („heute“, „sofort“) ist ein typischer Trick: Du sollst klicken, bevor du nachdenkst."]],
+  preview:"Sehr geehrter Nutzer, aufgrund eines Sicherheitsupdates …",
+  body:[
+    ["Sehr geehrter Nutzer,","Unpersönliche Anrede. Die echte IT-Abteilung kennt deinen Namen."],
+    ["\n\n",null],["aufgrund eines Sicherheitsupdates läuft Ihr Passwort heute um 12:00 Uhr ab.",null],
+    [" ",null],["Danach wird Ihr Konto aus Sicherheitsgründen gesperrt.","Drohung mit Sperre – soll Angst und Druck machen."],
+    ["\n\n",null],["Bitte bestätigen Sie Ihr aktuelles Passwort über folgenden Link:","Keine seriöse IT-Abteilung fragt jemals per Mail nach deinem Passwort."],
+    ["\n",null],["LINK","Fahr mit der Maus über den Link und schau unten links: Er führt gar nicht zu Daxer, sondern zu daxer-passwort.ru-login.net."],
+    ["\n",null],["CTA",null],
+    ["\n\n",null],["Mit freundlichen Grüßen\nIhr IT-Service-Team",null]
+  ],
+  note:"Eine der Mails in deinem Postfach ist eine Falle. Wenn du sie gefunden hast: <b>Phishing melden</b> – nicht löschen, nicht antworten, nichts anklicken."
+},
+{
+  id:6, kind:"reply", time:"10:20",
+  from:{name:"Thomas Brandl", addr:"thomas.brandl@"+DOMAIN},
+  toText:"Azubis 1. Ausbildungsjahr <azubis-1@"+DOMAIN+">",
+  subjectText:"Schulung „Datenschutz für Azubis“ am 20. Januar – bitte um Rückmeldung",
+  preview:"Liebe Auszubildende, am Montag, 20. Januar, findet …",
+  bodyText:"Liebe Auszubildende,\n\nam Montag, 20. Januar, findet von 8:30 bis 12:00 Uhr in Raum B 2.14 unsere Pflichtschulung „Datenschutz für Azubis“ statt.\n\nBitte bestätigen Sie mir bis Mittwoch dieser Woche kurz per E-Mail Ihre Teilnahme. Teilen Sie mir außerdem mit, ob Sie für die Schulung einen Leih-Laptop benötigen.\n\nFalls Sie an diesem Tag Berufsschule haben, geben Sie mir bitte ebenfalls Bescheid.\n\nMit freundlichen Grüßen\n\nThomas Brandl\nAusbildungsleiter IT\nDaxer Logistik GmbH\nTel. 0831 5520-140\nthomas.brandl@"+DOMAIN,
+  sie:true,
+  card:["Bestätige Herrn Brandl deine Teilnahme an der Schulung.","Du brauchst einen Leih-Laptop – du hast noch keinen eigenen Dienstrechner.","Am 20. Januar hast du keine Berufsschule.","Achtung: Herr Brandl hat an alle Azubis geschrieben. Antworte nur ihm, nicht allen!"]
+},
+{
+  id:7, kind:"reply", time:"10:54",
+  from:{name:"Petra Lindner – Lindner Getränke GmbH", addr:"p.lindner@lindner-getraenke.de"},
+  toText:"it-service@"+DOMAIN,
+  subjectText:"Kein Zugang zum Sendungsportal",
+  preview:"Guten Tag, seit heute Morgen kann ich mich nicht mehr …",
+  bodyText:"Guten Tag,\n\nseit heute Morgen kann ich mich nicht mehr in Ihr Sendungsportal einloggen. Ich bekomme nur eine Fehlermeldung. Wir müssen heute noch 14 Lieferungen verfolgen, das ist wirklich ärgerlich.\n\nBitte kümmern Sie sich schnell darum.\n\nPetra Lindner\nDisposition\nLindner Getränke GmbH, Immenstadt",
+  sie:true,
+  card:["Bedanke dich für die Meldung und zeig Verständnis für den Ärger.","Bitte Frau Lindner um: ihre Kundennummer, den genauen Wortlaut der Fehlermeldung (oder einen Screenshot) und den Browser, den sie benutzt.","Kündige an: Sobald die Angaben da sind, ruft Herr Yilmaz aus dem Support sie innerhalb von zwei Stunden an.","Versprich nichts darüber hinaus (keine Garantie, dass es heute noch klappt)."]
+},
+{
+  id:8, kind:"reply", bonus:true, time:"11:31",
+  from:{name:"Gerhard Wiedemann", addr:"gerhard.wiedemann@"+DOMAIN},
+  toText:"it-service@"+DOMAIN,
+  subjectText:"Scanner!!",
+  preview:"Servus, unsere Handscanner in Halle 3 spinnen schon wieder …",
+  bodyText:"Servus,\n\nunsere Handscanner in Halle 3 spinnen schon wieder, drei Stück gehen gar nicht mehr. Ich brauch bis morgen 10 neue Scanner, sonst steht hier alles. Kriegst du das hin?\n\nGerhard",
+  sie:false,
+  card:["Herr Wiedemann ist Lagerleiter in Halle 3 und duzt alle. Du darfst zurückduzen – bleib aber sachlich und höflich.","Neue Geräte bestellen darf nur die IT-Leitung (Frau Aydin). Lehne die 10 neuen Scanner freundlich ab und sag, warum.","Biete stattdessen an: Im IT-Lager liegen 4 Ersatzscanner, die er heute noch abholen lassen kann. Ein Kollege schaut sich die defekten Geräte heute um 14 Uhr in Halle 3 an.","Gib ihm einen besseren Betreff als „Scanner!!“."]
+}
+];
+
+const CRITERIA = [
+  "Betreff sagt klar, worum es geht",
+  "Passende Anrede (Sie/du, Name richtig geschrieben)",
+  "Anliegen steht gleich am Anfang",
+  "Alle Punkte der Aufgabenkarte sind beantwortet",
+  "Absätze und kurze, klare Sätze",
+  "Freundlicher, sachlicher Ton – keine Emojis, keine GROSSBUCHSTABEN",
+  "Grußformel und vollständige Signatur",
+  "Rechtschreibung und Zeichensetzung geprüft"
+];
+
+/* =========================================================
+   Zustand
+   ========================================================= */
+const KEY = "daxer-mail-v1";
+const blank = () => ({name:"", folder:"inbox", open:null, read:{}, flagged:{}, deleted:{}, reported:{}, marks:{}, checked:{}, drafts:{}, sent:{}, feedback:{}, trapped:0, editing:null, fbMode:null});
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId = id => MAILS.find(m => m.id === id);
+const firstName = () => (S.name.trim().split(/\s+/)[0] || "");
+function myAddr(){
+  const map = {"ä":"ae","ö":"oe","ü":"ue","ß":"ss"};
+  const p = S.name.trim().toLowerCase().replace(/[äöüß]/g, c => map[c]).normalize("NFD").replace(/[̀-ͯ]/g,"").split(/\s+/).filter(Boolean);
+  return (p.length ? p.join(".") : "azubi") + "@" + DOMAIN;
+}
+function toast(msg){ const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2400); }
+function modal(html, buttons){
+  return new Promise(res => {
+    const bg = document.createElement("div"); bg.className = "modal-bg";
+    bg.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}<div class="actions"></div></div>`;
+    const act = $(".actions", bg);
+    buttons.forEach(b => { const btn = document.createElement("button"); btn.className = "btn " + (b.cls||""); btn.textContent = b.label; btn.onclick = () => { const v = b.value; if (b.check && !b.check(bg)) return; bg.remove(); res({value:v, root:bg}); }; act.appendChild(btn); });
+    document.body.appendChild(bg);
+    const inp = $("input", bg); if (inp) inp.focus();
+  });
+}
+async function copyText(txt){
+  try { await navigator.clipboard.writeText(txt); toast("Kopiert! Jetzt in mebis einfügen (Strg + V)."); return; } catch(e) {}
+  const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("Kopiert! Jetzt in mebis einfügen (Strg + V)."); } catch(e) { toast("Kopieren ging nicht – bitte Text markieren und Strg + C drücken."); }
+  ta.remove();
+}
+
+/* =========================================================
+   Ordner, Aufgaben, Liste
+   ========================================================= */
+function inFolder(m, f){
+  if (f === "inbox") return !S.deleted[m.id] && !S.reported[m.id];
+  if (f === "flagged") return !!S.flagged[m.id] && !S.deleted[m.id] && !S.reported[m.id];
+  if (f === "trash") return !!S.deleted[m.id];
+  if (f === "reported") return !!S.reported[m.id];
+  return false;
+}
+function renderFolders(){
+  const unread = MAILS.filter(m => inFolder(m,"inbox") && !S.read[m.id]).length;
+  const items = [
+    ["inbox","📥","Posteingang",unread],
+    ["flagged","⭐","Wichtig",MAILS.filter(m=>inFolder(m,"flagged")).length],
+    ["sent","📤","Gesendet",Object.keys(S.sent).length],
+    ["reported","🛡️","Als Phishing gemeldet",MAILS.filter(m=>inFolder(m,"reported")).length],
+    ["trash","🗑️","Papierkorb",MAILS.filter(m=>inFolder(m,"trash")).length]
+  ];
+  $("#folders").innerHTML = items.map(([k,ic,l,c]) => `<button data-f="${k}" class="${S.folder===k?"active":""}"><span>${ic}</span>${l}<span class="count ${c?"":"zero"}">${c}</span></button>`).join("");
+  $("#folders").querySelectorAll("button").forEach(b => b.onclick = () => { S.folder = b.dataset.f; S.open = null; S.editing = null; S.fbMode = null; save(); renderAll(); });
+}
+function renderTasks(){
+  const an = [1,2,3,4].filter(i => S.checked[i]).length;
+  const li = (done, txt) => `<li class="${done?"done":""}"><span class="chk">${done?"✓":""}</span><span>${txt}</span></li>`;
+  $("#tasks").innerHTML = `<h3>Deine Aufgaben</h3>
+  <h4>Stunde 1 – Analysieren</h4><ul>
+    ${li(an===4, `Mails 1–4: Fehler gefunden (${an}/4)`)}
+    ${li(!!S.reported[5], "Die Falle entdeckt und gemeldet")}
+    ${li(!!S.checked[5], "Phishing-Mail untersucht")}
+  </ul>
+  <h4>Stunde 2 – Antworten</h4><ul>
+    ${li(!!S.sent[6], "Mail 6 an Herrn Brandl gesendet")}
+    ${li(!!S.sent[7], "Mail 7 an Frau Lindner gesendet")}
+    ${li(!!(S.feedback[6]||S.feedback[7]), "Feedback vom Partner bekommen")}
+    ${li(!!S.sent[8], "Bonus ★: Mail 8 an Herrn Wiedemann")}
+  </ul>`;
+}
+function tagsFor(m){
+  let t = "";
+  if (m.kind === "analyse") t += S.checked[m.id] ? `<span class="tag done">✓ analysiert</span>` : `<span class="tag analyse">Analysieren</span>`;
+  if (m.kind === "reply") t += S.sent[m.id] ? `<span class="tag done">✓ beantwortet</span>` : (m.bonus ? `<span class="tag bonus">Bonus ★ Beantworten</span>` : `<span class="tag reply">Beantworten</span>`);
+  if (S.flagged[m.id]) t += `<span class="tag flag">⭐ wichtig</span>`;
+  return t;
+}
+function renderList(){
+  const el = $("#list");
+  if (S.folder === "sent"){
+    const ids = Object.keys(S.sent).map(Number);
+    el.innerHTML = `<h2>Gesendet</h2>` + (ids.length ? ids.map(id => { const s = S.sent[id]; return `<button class="item ${S.open===("s"+id)?"active":""}" data-open="s${id}"><div class="row"><span class="who">An: ${esc(s.to)}</span><span class="time">${esc(s.time)}</span></div><div class="subj">${esc(s.subject||"(kein Betreff)")}</div><div class="prev">${esc(s.body.slice(0,70))}</div>${S.feedback[id]?'<span class="tag done">Feedback erhalten</span>':""}</button>`; }).join("") : `<div class="empty">Noch nichts gesendet.</div>`);
+  } else {
+    const names = {inbox:"Posteingang", flagged:"Wichtig", trash:"Papierkorb", reported:"Als Phishing gemeldet"};
+    const list = MAILS.filter(m => inFolder(m, S.folder));
+    el.innerHTML = `<h2>${names[S.folder]}</h2>` + (list.length ? list.map(m => `<button class="item ${S.read[m.id]?"":"unread"} ${S.open===m.id?"active":""}" data-open="${m.id}"><div class="row"><span class="who">${esc(m.from.name)}</span><span class="time">${m.time}</span></div><div class="subj">${esc(subjText(m))}</div><div class="prev">${esc(m.preview)}</div><div><span class="tag num">Mail ${m.id}</span>${tagsFor(m)}</div></button>`).join("") : `<div class="empty">Hier ist nichts.</div>`);
+  }
+  el.querySelectorAll("[data-open]").forEach(b => b.onclick = () => {
+    const v = b.dataset.open; S.open = v.startsWith("s") ? v : Number(v); S.editing = null; S.fbMode = null;
+    if (typeof S.open === "number") S.read[S.open] = true;
+    save(); renderAll();
+  });
+}
+const subjText = m => m.subjectText || m.subject.map(s=>s[0]).join("");
+
+/* =========================================================
+   Lesebereich
+   ========================================================= */
+function errList(m){
+  const out = [];
+  if (m.from.seg) out.push({key:"from", txt:m.from.addr, why:m.from.seg});
+  (m.to||[]).forEach((s,i) => { if (s[1]) out.push({key:"to"+i, txt:s[0], why:s[1]}); });
+  (m.subject||[]).forEach((s,i) => { if (s[1]) out.push({key:"su"+i, txt:s[0], why:s[1]}); });
+  (m.body||[]).forEach((s,i) => { if (s[1]) out.push({key:"b"+i, txt:s[0]==="LINK"?"Der Link":s[0], why:s[1]}); });
+  return out;
+}
+function segHTML(key, txt, isErr, m){
+  const marks = S.marks[m.id] || {};
+  const checked = !!S.checked[m.id];
+  let cls = "seg";
+  if (checked){
+    if (isErr && marks[key]) cls += " r-hit";
+    else if (isErr) cls += " r-miss";
+    else if (marks[key]) cls += " r-false";
+  } else if (marks[key]) cls += " marked";
+  let num = "";
+  if (checked && isErr){ const idx = errList(m).findIndex(e => e.key === key); num = `<sup class="n">${idx+1}</sup>`; }
+  return `<span class="${cls}" data-seg="${key}">${txt}${num}</span>`;
+}
+function renderReader(){
+  const el = $("#reader");
+  if (S.open === null || S.open === undefined){
+    el.innerHTML = `<div class="reader-inner"><div class="empty" style="padding-top:80px">Wähle links eine Mail aus.</div></div>`; return;
+  }
+  if (typeof S.open === "string") return renderSent(el, Number(S.open.slice(1)));
+  const m = byId(S.open);
+  if (S.editing === m.id) return renderCompose(el, m);
+  const isA = m.kind === "analyse";
+  const checked = !!S.checked[m.id];
+  let h = `<div class="reader-inner">`;
+  h += `<div class="toolbar">`;
+  if (m.kind === "reply") h += `<button class="btn primary" id="b-reply">↩ Antworten</button>`;
+  h += `<button class="btn ${S.flagged[m.id]?"on":""}" id="b-flag">⭐ ${S.flagged[m.id]?"Wichtig ✓":"Als wichtig markieren"}</button>`;
+  if (!S.deleted[m.id] && !S.reported[m.id]) {
+    h += `<button class="btn" id="b-del">🗑️ Löschen</button>`;
+    h += `<button class="btn danger" id="b-rep">🛡️ Phishing melden</button>`;
+  } else h += `<button class="btn" id="b-back">↺ Zurück in den Posteingang</button>`;
+  h += `</div>`;
+
+  if (isA){
+    h += `<div class="panel analyse"><h3>🔍 Fehlersuche</h3>Klick alle Stellen an, die du <b>unprofessionell</b> findest – auch Absender, Empfänger und Betreff können falsch sein. Klickst du noch einmal, ist die Markierung wieder weg.${m.note?`<p style="margin:8px 0 0">${m.note}</p>`:""}
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${checked ? `<button class="btn" id="b-again">Nochmal versuchen</button>` : `<button class="btn primary" id="b-check">Prüfen</button><span style="align-self:center;font-size:13px;color:var(--ink-2)">Markiert: <b>${Object.values(S.marks[m.id]||{}).filter(Boolean).length}</b></span>`}</div></div>`;
+  }
+  if (m.kind === "reply") h += cardHTML(m);
+
+  h += `<div class="mail-head ${isA && !checked ? "analysing" : ""}"><h1>${isA ? m.subject.map((s,i)=>segHTML("su"+i, esc(s[0]), !!s[1], m)).join("") : esc(m.subjectText)}</h1><div class="hdr">`;
+  const fromTxt = `${esc(m.from.name)} &lt;${esc(m.from.addr)}&gt;`;
+  h += `<span class="k">Von</span><span>${isA ? segHTML("from", fromTxt, !!m.from.seg, m) : fromTxt}</span>`;
+  h += `<span class="k">An</span><span>${isA ? m.to.map((s,i)=>segHTML("to"+i, esc(s[0].replace("vorname.nachname@"+DOMAIN, myAddr())), !!s[1], m)).join(", ") : esc(m.toText)}</span>`;
+  h += `<span class="k">Datum</span><span>Heute, ${m.time} Uhr</span></div></div>`;
+  h += `<div class="mail-body ${isA && !checked ? "analysing" : ""}">`;
+  if (isA){
+    let inQuote = false;
+    m.body.forEach((s,i) => {
+      if (s[0] === "QUOTE_START"){ h += `<span class="quoted">`; inQuote = true; return; }
+      if (s[0] === "QUOTE_END"){ h += `</span>`; inQuote = false; return; }
+      if (s[0] === "LINK"){ h += segHTML("b"+i, `<a href="#" class="phish-link" style="color:#1a5fb4">https://login.daxer-logistik.de/passwort-bestaetigen</a>`, true, m); return; }
+      if (s[0] === "CTA"){ h += `<button class="cta" id="b-cta">Jetzt Passwort bestätigen</button>`; return; }
+      if (/^\s+$/.test(s[0])) { h += s[0]; return; }
+      h += segHTML("b"+i, esc(s[0]), !!s[1], m);
+    });
+  } else h += esc(m.bodyText);
+  if (m.attachments) h += `<div class="attach">📎 ${m.attachments}</div>`;
+  h += `</div>`;
+  if (isA && checked) h += resultHTML(m);
+  h += `</div>`;
+  el.innerHTML = h;
+
+  // Events
+  const on = (id, fn) => { const b = $("#"+id, el); if (b) b.onclick = fn; };
+  on("b-flag", () => { S.flagged[m.id] = !S.flagged[m.id]; save(); renderAll(); });
+  on("b-del", () => { S.deleted[m.id] = true; S.open = null; save(); renderAll(); toast(m.phishing ? "Gelöscht. Besser wäre: melden – dann ist die ganze Firma gewarnt." : "In den Papierkorb verschoben."); });
+  on("b-back", () => { delete S.deleted[m.id]; delete S.reported[m.id]; save(); renderAll(); });
+  on("b-rep", async () => {
+    if (m.phishing){
+      S.reported[m.id] = true; save(); renderAll();
+      await modal(`<div class="big">🛡️</div><h2>Richtig erkannt!</h2><p>Das ist eine <b>Phishing-Mail</b>. Durch deine Meldung warnt die IT jetzt alle Kolleginnen und Kollegen.</p><p>${S.checked[5] ? "" : "Öffne die Mail im Ordner <b>„Als Phishing gemeldet“</b> und mach dort noch die Fehlersuche: Woran hättest du es erkennen können?"}</p>`, [{label:"Weiter", cls:"primary"}]);
+    } else {
+      await modal(`<div class="big">🤔</div><h2>Das ist keine Phishing-Mail</h2><p>${m.kind==="analyse" ? "Die Mail ist vielleicht <b>schlecht geschrieben</b> – aber sie ist echt. Schlechter Stil heißt nicht Betrug. Mach lieber die Fehlersuche." : "Diese Mail ist echt und wartet auf eine Antwort."}</p>`, [{label:"Okay", cls:"primary"}]);
+    }
+  });
+  on("b-reply", () => { S.editing = m.id; if (!S.drafts[m.id]) S.drafts[m.id] = {subject:"AW: "+m.subjectText, body:"", checks:{}}; save(); renderAll(); });
+  on("b-check", () => {
+    S.checked[m.id] = true; save(); renderAll();
+    const r = score(m);
+    toast(`${r.hit} von ${r.total} Fehlern gefunden${r.fals ? `, ${r.fals} Fehlalarm${r.fals>1?"e":""}` : ""}.`);
+  });
+  on("b-again", () => { delete S.checked[m.id]; S.marks[m.id] = {}; save(); renderAll(); });
+  on("b-cta", trap);
+  if (isA && !checked){
+    el.querySelectorAll("[data-seg]").forEach(sp => sp.addEventListener("click", ev => {
+      ev.preventDefault();
+      const k = sp.dataset.seg; S.marks[m.id] = S.marks[m.id] || {}; S.marks[m.id][k] = !S.marks[m.id][k]; save(); renderReader();
+    }));
+  }
+  el.querySelectorAll(".phish-link").forEach(a => {
+    a.addEventListener("mouseenter", () => { const sb = $("#statusbar"); sb.textContent = "http://daxer-passwort.ru-login.net/konto/verify?id=88213"; sb.style.display = "block"; });
+    a.addEventListener("mouseleave", () => { $("#statusbar").style.display = "none"; });
+    if (checked) a.addEventListener("click", ev => { ev.preventDefault(); trap(); });
+  });
+}
+async function trap(){
+  S.trapped++; save();
+  await modal(`<div class="big">🎣</div><h2>Erwischt!</h2><p>Du hast auf den Link einer <b>Phishing-Mail</b> geklickt. Im echten Leben hättest du jetzt vielleicht dein Passwort an Betrüger verraten – und die hätten Zugriff auf Daxer-Systeme.</p><p>Zum Glück war das nur eine Übung. Mach die Fehlersuche: Woran hättest du die Falle erkennen können?</p>`, [{label:"Verstanden", cls:"primary"}]);
+}
+function score(m){
+  const marks = S.marks[m.id] || {}; const errs = errList(m);
+  const hit = errs.filter(e => marks[e.key]).length;
+  const errKeys = new Set(errs.map(e => e.key));
+  const fals = Object.keys(marks).filter(k => marks[k] && !errKeys.has(k)).length;
+  return {hit, total:errs.length, fals};
+}
+function resultHTML(m){
+  const r = score(m); const marks = S.marks[m.id] || {};
+  let h = `<div class="panel result" style="margin-top:14px"><h3>Auswertung: <span class="res-hit">${r.hit} von ${r.total}</span> Fehlern gefunden${r.fals ? ` · <span class="res-false">${r.fals} Fehlalarm${r.fals>1?"e":""}</span>` : ""}</h3>
+  <div class="legend"><span class="l1">gefunden</span><span class="l2">übersehen</span><span class="l3">eigentlich in Ordnung</span></div><ol>`;
+  errList(m).forEach(e => { h += `<li><span class="${marks[e.key]?"res-hit":"res-miss"}">${marks[e.key]?"✓":"übersehen:"}</span> ${e.why}</li>`; });
+  h += `</ol>`;
+  if (m.phishing) h += `<p style="margin:10px 0 0"><b>${S.reported[5] ? "Du hast die Mail gemeldet – genau richtig." : "Und jetzt? Oben auf „🛡️ Phishing melden“ klicken!"}</b></p>`;
+  h += `<p style="margin:10px 0 0;color:var(--ink-2)">Notiere dir die wichtigsten Fehler – du brauchst sie gleich in der Lektion.</p></div>`;
+  return h;
+}
+function cardHTML(m){
+  return `<div class="panel card"><h3>📝 Aufgabenkarte – das muss in deine Antwort</h3><ol>${m.card.map(c=>`<li>${esc(c)}</li>`).join("")}</ol></div>`;
+}
+
+/* =========================================================
+   Antworten (Compose) mit Selbstcheck und Mail-Assistent
+   ========================================================= */
+function assistant(m, d){
+  const hints = []; const body = d.body || ""; const subj = (d.subject||"").trim();
+  if (!subj || /^(aw|re|wg|fw):?\s*$/i.test(subj)) hints.push("Der Betreff ist leer.");
+  if (m.id === 8 && /scanner!!/i.test(subj)) hints.push("Der Betreff ist noch „Scanner!!“ – formuliere einen besseren.");
+  if (/\p{Extended_Pictographic}/u.test(body+subj)) hints.push("Emojis gefunden – im Job weglassen.");
+  if (/!{2,}/.test(body+subj)) hints.push("Mehrere Ausrufezeichen hintereinander.");
+  const caps = (body+" "+subj).match(/\b[A-ZÄÖÜ]{4,}\b/g) || [];
+  if (caps.some(w => !["GMBH","DSGVO","USB","HTTPS"].includes(w))) hints.push("Wort in GROSSBUCHSTABEN – wirkt wie Schreien.");
+  const first = body.trim().split("\n")[0] || "";
+  if (body.trim() && !/^(sehr geehrte|guten (tag|morgen|abend)|hallo|servus|liebe|lieber|grüß gott|moin|hi|hey)\b/i.test(first.trim())) hints.push("Die Mail beginnt nicht mit einer Anrede.");
+  if (/^(sehr geehrte|guten (tag|morgen)|hallo|liebe|lieber|servus)[^,\n]*$/i.test(first.trim()) && first.trim()) hints.push("Nach der Anrede fehlt das Komma.");
+  if (m.sie && /^(hi|hey|moin|servus)\b/i.test(first.trim())) hints.push("„Hi“, „Hey“ oder „Servus“ ist für diese Mail zu locker.");
+  if (m.sie && /\b(du|dich|dir|dein|deine|deinen|deinem|deiner|euch|ihr seid)\b/i.test(body)) hints.push("Du-Form entdeckt – diese Person siezt dich, also bitte „Sie“.");
+  if (/\b(lg|mfg|vg|bg)\b/i.test(body)) hints.push("Abgekürzte Grußformel (LG/MfG …) – lieber ausschreiben.");
+  if (body.trim() && !/(grüße|grüßen|gruß|grüssen|grüsse)/i.test(body)) hints.push("Keine Grußformel gefunden.");
+  if (body.trim() && S.name.trim() && !body.toLowerCase().includes(S.name.trim().split(/\s+/).pop().toLowerCase())) hints.push("Dein Nachname fehlt – Signatur vergessen?");
+  if (body.trim() && body.trim().length < 250) hints.push("Sehr kurz – hast du alle Punkte der Aufgabenkarte?");
+  if (body.trim() && !/\n\s*\n/.test(body)) hints.push("Keine Absätze – setz Leerzeilen zwischen die Teile.");
+  return hints;
+}
+function renderCompose(el, m){
+  const d = S.drafts[m.id];
+  el.innerHTML = `<div class="reader-inner">
+  <div class="toolbar"><button class="btn" id="c-cancel">← Zurück zur Mail</button><span style="flex:1"></span><button class="btn orange" id="c-send">Senden ➤</button></div>
+  ${cardHTML(m)}
+  <div class="two">
+    <div>
+      <div class="compose">
+        <div class="f"><label>Von</label><div class="ro">${esc(S.name)} &lt;${esc(myAddr())}&gt;</div></div>
+        <div class="f"><label>An</label><div class="ro">${esc(m.from.name.split(" – ")[0])} &lt;${esc(m.from.addr)}&gt;</div></div>
+        <div class="f"><label for="c-subj">Betreff</label><input id="c-subj" value="${esc(d.subject)}" autocomplete="off"></div>
+        <textarea id="c-body" placeholder="Schreib hier deine Antwort …" spellcheck="true">${esc(d.body)}</textarea>
+      </div>
+      <details style="margin-top:12px;font-size:13.5px"><summary style="cursor:pointer;color:var(--ink-2)">Ursprüngliche Mail von ${esc(m.from.name.split(" – ")[0])} anzeigen</summary><div class="mail-body" style="border-radius:var(--radius);margin-top:8px;font-size:14px">${esc(m.bodyText)}</div></details>
+    </div>
+    <div class="checklist"><h3>✅ Selbstcheck</h3>
+      ${CRITERIA.map((c,i)=>`<label><input type="checkbox" data-c="${i}" ${d.checks[i]?"checked":""}><span>${esc(c)}</span></label>`).join("")}
+      <div class="assist" id="assist"></div>
+    </div>
+  </div></div>`;
+  const upd = () => {
+    const hs = assistant(m, d);
+    $("#assist").innerHTML = `<h4>🤖 Mail-Assistent</h4>` + (d.body.trim() ? (hs.length ? `<ul>${hs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="ok">Keine Auffälligkeiten gefunden.</div>`) : `<div style="color:var(--ink-3)">Fang an zu schreiben …</div>`) + `<small>Der Assistent findet nicht alles. Entscheidend ist dein Selbstcheck.</small>`;
+  };
+  upd();
+  $("#c-subj").oninput = e => { d.subject = e.target.value; save(); upd(); };
+  $("#c-body").oninput = e => { d.body = e.target.value; save(); upd(); };
+  el.querySelectorAll("[data-c]").forEach(cb => cb.onchange = () => { d.checks[cb.dataset.c] = cb.checked; save(); });
+  $("#c-cancel").onclick = () => { S.editing = null; save(); renderAll(); };
+  $("#c-send").onclick = async () => {
+    if (!d.body.trim()){ toast("Die Mail ist noch leer."); return; }
+    const open = CRITERIA.filter((c,i) => !d.checks[i]);
+    if (open.length){
+      const r = await modal(`<h2>Wirklich senden?</h2><p>In deinem Selbstcheck sind noch <b>${open.length}</b> Punkte offen:</p><ul>${open.map(o=>`<li>${esc(o)}</li>`).join("")}</ul><p>Einmal gesendet, kann man eine Mail im echten Leben nicht zurückholen.</p>`, [{label:"Nochmal prüfen", value:false},{label:"Trotzdem senden", value:true, cls:"orange"}]);
+      if (!r.value) return;
+    }
+    const now = new Date();
+    S.sent[m.id] = {to:m.from.name.split(" – ")[0]+" <"+m.from.addr+">", subject:d.subject, body:d.body, time:now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})};
+    S.editing = null; S.folder = "sent"; S.open = "s"+m.id; save(); renderAll();
+    toast("Gesendet! Jetzt: Partner-Feedback holen.");
+  };
+}
+
+/* =========================================================
+   Gesendet + Partner-Feedback
+   ========================================================= */
+function mailAsText(id){
+  const s = S.sent[id];
+  return `Von: ${S.name} <${myAddr()}>\nAn: ${s.to}\nBetreff: ${s.subject}\n\n${s.body}`;
+}
+function feedbackAsText(id){
+  const f = S.feedback[id]; if (!f) return "";
+  const sym = {y:"✔ erfüllt", p:"~ teilweise", n:"✘ fehlt"};
+  return `\n\n--- Feedback von ${f.by || "Partner/in"} ---\n` + CRITERIA.map((c,i) => `${sym[f.r[i]] || "– nicht bewertet"}: ${c}`).join("\n") + `\n\nDas ist gut: ${f.good||"-"}\nDas kannst du verbessern: ${f.better||"-"}`;
+}
+function renderSent(el, id){
+  const s = S.sent[id]; const m = byId(id);
+  if (!s){ S.open = null; return renderReader(); }
+  if (S.fbMode === id) return renderFeedback(el, id);
+  const f = S.feedback[id];
+  const sym = {y:"✔",p:"~",n:"✘"};
+  el.innerHTML = `<div class="reader-inner">
+    <div class="toolbar">
+      <button class="btn primary" id="s-copy">📋 Für die Abgabe kopieren</button>
+      <button class="btn" id="s-fb">👥 ${f ? "Feedback ansehen/ändern" : "Partner-Feedback geben"}</button>
+      <button class="btn" id="s-edit">✏️ Überarbeiten</button>
+    </div>
+    <div class="mail-head"><h1>${esc(s.subject||"(kein Betreff)")}</h1><div class="hdr">
+      <span class="k">Von</span><span>${esc(S.name)} &lt;${esc(myAddr())}&gt;</span>
+      <span class="k">An</span><span>${esc(s.to)}</span>
+      <span class="k">Datum</span><span>Heute, ${esc(s.time)} Uhr</span></div></div>
+    <div class="mail-body">${esc(s.body)}</div>
+    ${f ? `<div class="fb-show"><h3>👥 Feedback von ${esc(f.by||"Partner/in")}</h3><table class="fb-table">${CRITERIA.map((c,i)=>`<tr><td>${esc(c)}</td><td class="opts"><b style="color:${f.r[i]==="y"?"var(--ok)":f.r[i]==="p"?"var(--miss)":f.r[i]==="n"?"var(--bad)":"var(--ink-3)"}">${sym[f.r[i]]||"–"}</b></td></tr>`).join("")}</table>
+      <p><b>Das ist gut:</b> ${esc(f.good||"–")}</p><p><b>Das kannst du verbessern:</b> ${esc(f.better||"–")}</p>
+      <p style="color:var(--ink-2)">Überarbeite deine Mail mit „✏️ Überarbeiten“ und kopiere sie dann für die Abgabe.</p></div>` : `<div class="panel card" style="margin-top:14px"><h3>👥 Jetzt Plätze tauschen</h3>Lass deine Partnerin oder deinen Partner an deinen Platz. Sie oder er klickt auf <b>„Partner-Feedback geben“</b> und bewertet deine Mail mit der Checkliste.</div>`}
+  </div>`;
+  $("#s-copy").onclick = () => copyText(mailAsText(id) + feedbackAsText(id));
+  $("#s-fb").onclick = () => { S.fbMode = id; save(); renderReader(); };
+  $("#s-edit").onclick = () => { S.drafts[id] = S.drafts[id] || {subject:s.subject, body:s.body, checks:{}}; S.drafts[id].subject = s.subject; S.drafts[id].body = s.body; S.folder = "inbox"; S.open = id; S.editing = id; save(); renderAll(); };
+}
+function renderFeedback(el, id){
+  const s = S.sent[id];
+  const f = S.feedback[id] ? JSON.parse(JSON.stringify(S.feedback[id])) : {by:"", r:{}, good:"", better:""};
+  el.innerHTML = `<div class="reader-inner">
+    <div class="toolbar"><button class="btn" id="f-cancel">← Abbrechen</button></div>
+    <div class="panel analyse"><h3>👥 Partner-Feedback</h3>Du bewertest die Mail von <b>${esc(S.name)}</b>. Lies sie genau und sei ehrlich, aber fair. Bei jedem Punkt: erfüllt, teilweise oder fehlt?</div>
+    <div class="mail-head"><h1>${esc(s.subject||"(kein Betreff)")}</h1><div class="hdr"><span class="k">An</span><span>${esc(s.to)}</span></div></div>
+    <div class="mail-body" style="margin-bottom:14px">${esc(s.body)}</div>
+    <label class="fb-label" for="f-by">Dein Name (Feedback-Geber/in)</label>
+    <input id="f-by" class="fb-text" style="min-height:0" value="${esc(f.by)}">
+    <table class="fb-table" style="margin-top:12px">${CRITERIA.map((c,i)=>`<tr><td>${esc(c)}</td><td class="opts">${[["y","✔ erfüllt"],["p","~ teilweise"],["n","✘ fehlt"]].map(([k,l])=>`<button class="fb-opt ${k} ${f.r[i]===k?"sel":""}" data-i="${i}" data-k="${k}">${l}</button>`).join("")}</td></tr>`).join("")}</table>
+    <label class="fb-label" for="f-good">Das ist gut:</label><textarea id="f-good" class="fb-text">${esc(f.good)}</textarea>
+    <label class="fb-label" for="f-better">Das kannst du verbessern (mit konkretem Vorschlag):</label><textarea id="f-better" class="fb-text">${esc(f.better)}</textarea>
+    <div class="toolbar" style="margin-top:14px"><button class="btn primary" id="f-save">Feedback speichern</button></div>
+  </div>`;
+  el.querySelectorAll(".fb-opt").forEach(b => b.onclick = () => { f.r[b.dataset.i] = b.dataset.k; el.querySelectorAll(`.fb-opt[data-i="${b.dataset.i}"]`).forEach(x => x.classList.toggle("sel", x === b)); });
+  $("#f-cancel").onclick = () => { S.fbMode = null; save(); renderReader(); };
+  $("#f-save").onclick = () => {
+    f.by = $("#f-by").value.trim(); f.good = $("#f-good").value.trim(); f.better = $("#f-better").value.trim();
+    if (Object.keys(f.r).length < CRITERIA.length){ toast("Bitte alle 8 Punkte bewerten."); return; }
+    if (!f.better){ toast("Bitte mindestens einen Verbesserungsvorschlag schreiben."); return; }
+    S.feedback[id] = f; S.fbMode = null; save(); renderAll(); toast("Feedback gespeichert. Jetzt wieder Plätze tauschen!");
+  };
+}
+
+/* =========================================================
+   Start
+   ========================================================= */
+function renderMe(){ $("#me").innerHTML = S.name ? `${esc(S.name)}<br><small>Azubi IT · ${esc(myAddr())}</small>` : ""; }
+function renderAll(){ renderMe(); renderFolders(); renderTasks(); renderList(); renderReader(); }
+
+async function welcome(){
+  const r = await modal(`<div class="big">👋</div><h2>Willkommen bei der Daxer Logistik GmbH!</h2>
+    <p>Heute ist dein erster Tag als Azubi in der IT-Abteilung. Dein Postfach ist schon voll – und nicht jede Mail ist so, wie sie sein sollte.</p>
+    <div class="welcome-steps"><b>So geht's:</b><ol>
+      <li>Mails 1–5: Finde die Fehler (Klick auf die Stellen, dann „Prüfen“).</li>
+      <li>Eine Mail ist eine Falle – melde sie.</li>
+      <li>In Stunde 2: Beantworte Mail 6 und 7 (Bonus: Mail 8).</li></ol></div>
+    <p style="margin-top:14px"><label for="w-name"><b>Dein Vor- und Nachname</b> (für deine Absenderadresse):</label><input type="text" id="w-name" autocomplete="off" placeholder="z. B. Lena Maier"></p>`,
+    [{label:"Los geht's!", cls:"primary", check: bg => { const v = $("#w-name", bg).value.trim(); if (v.split(/\s+/).length < 2){ $("#w-name", bg).style.borderColor = "var(--bad)"; $("#w-name", bg).placeholder = "Bitte Vor- und Nachname"; return false; } S.name = v; save(); return true; }}]);
+  renderAll();
+}
+$("#btn-reset").onclick = async () => {
+  const r = await modal(`<h2>Neu beginnen?</h2><p>Alle Markierungen, Antworten und Feedbacks in diesem Browser werden gelöscht.</p><p>Hast du deine Antworten schon in mebis abgegeben?</p>`, [{label:"Abbrechen", value:false},{label:"Ja, alles löschen", value:true, cls:"orange"}]);
+  if (r.value){ S = blank(); save(); renderAll(); welcome(); }
+};
+document.addEventListener("keydown", e => { if (e.key === "Enter" && $(".modal-bg #w-name")) { $(".modal-bg .btn.primary").click(); } });
+renderAll();
+if (!S.name) welcome();
 </script>
 </body>
 </html>
